@@ -1,5 +1,10 @@
 KM’S — imagens do cardápio
 
+Fundo da entrada do QR Code: assets/fundo-inicio.png
+Ferramenta: gerador de imagens integrado (image_gen).
+Prompt:
+Use case: photorealistic-natural. Asset type: portrait background photograph for the KM’S Rock Beer’s Classic Bar QR-code landing webpage, not a phone mockup. Primary request: moody dark Brazilian classic rock bar interior in black, warm brown and antique gold. Vertical aged dark wooden wall behind the scene. A warm amber Edison bulb inside a black wire cage hangs at the far upper right. A small portion of a vintage black electric guitar and amplifier can be seen at the far left edge. A vintage black cafe racer motorcycle with a glowing amber round headlight occupies the bottom quarter, entering from bottom left, realistic black paint and small warm metallic highlights. Composition: portrait 9:16 framing, very dark uncluttered central area across the upper 75 percent for a large logo, slogan and two live HTML buttons to be placed later. Realistic subtle warm bar lighting, cinematic but restrained, tactile wood and metal, rich shadows. Background fills the entire canvas. Constraints: no people, no screen, no phone, no frame, no UI, no buttons, no lettering, no signage, no logos, no text, no watermark.
+
 Textura dos títulos: assets/textura-madeira.png
 Ferramenta: gerador de imagens integrado (image_gen).
 Prompt:
