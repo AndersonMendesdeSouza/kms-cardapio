@@ -285,10 +285,18 @@ function setupMenuControls() {
   updatePosition();
 }
 
-function renderCategories() {
-  categoriesNode.innerHTML = categorias.map(cat => `<button class="category-chip ${cat.id === currentCategory ? 'active' : ''}" data-category="${cat.id}" aria-pressed="${cat.id === currentCategory}"><span>${cat.icone}</span>${escapeHTML(cat.nome)}</button>`).join('');
+function renderCategoryIcon(iconName) {
+  const path = iconesCategorias[iconName] || iconesCategorias.prato;
+  return `<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="${escapeHTML(path)}" />
+  </svg>`;
 }
-function renderProductCard(product) {
+
+function renderCategories() {
+  categoriesNode.innerHTML = categorias.map(cat => `<button class="category-chip ${cat.id === currentCategory ? 'active' : ''}" data-category="${cat.id}" aria-pressed="${cat.id === currentCategory}">${renderCategoryIcon(cat.icone)}<span>${escapeHTML(cat.nome)}</span></button>`).join('');
+}
+function renderProductCard(product, index) {
   const category = categorias.find(cat => cat.id === product.categoria);
   const isPromotion = product.promocao === true
     && Number.isFinite(product.precoPromocional)
@@ -296,7 +304,7 @@ function renderProductCard(product) {
     && product.precoPromocional < product.preco;
   const price = isPromotion ? product.precoPromocional : product.preco;
 
-  return `<article class="product-card${isPromotion ? ' product-card--promotion' : ''}">
+  return `<article class="product-card${index === 0 ? ' product-card--current' : ''}${isPromotion ? ' product-card--promotion' : ''}">
     <div class="product-image">
       <img src="${escapeHTML(product.imagem)}" alt="${escapeHTML(product.nome)}" loading="lazy"
         onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')" />
@@ -323,6 +331,26 @@ function renderProductCard(product) {
   </article>`;
 }
 
+function setCurrentProductCard(grid, index) {
+  grid.querySelectorAll('.product-card').forEach((card, cardIndex) => {
+    card.classList.toggle('product-card--current', cardIndex === index);
+  });
+}
+
+productsNode.addEventListener('scroll', (event) => {
+  const grid = event.target;
+  if (!grid.matches('.product-grid') || grid.classList.contains('product-grid--ios')) return;
+
+  const cards = grid.querySelectorAll('.product-card');
+  if (cards.length < 2) return;
+
+  const step = cards[1].offsetLeft - cards[0].offsetLeft;
+  if (step <= 0) return;
+
+  const index = Math.max(0, Math.min(Math.round(grid.scrollLeft / step), cards.length - 1));
+  setCurrentProductCard(grid, index);
+}, { capture: true, passive: true });
+
 function setupIOSProductCarousels() {
   if (!isIOS) return null;
 
@@ -333,9 +361,10 @@ function setupIOSProductCarousels() {
   function showCard(grid, index, animate = true) {
     const track = grid.querySelector('.ios-product-track');
     const cards = track.children;
-    const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
     index = Math.max(0, Math.min(index, cards.length - 1));
     grid.dataset.cardIndex = String(index);
+    setCurrentProductCard(grid, index);
     track.classList.toggle('ios-product-track--dragging', !animate);
     track.style.transform = `translate3d(${-index * step}px, 0, 0)`;
     if (!animate) {
@@ -373,7 +402,7 @@ function setupIOSProductCarousels() {
     const touch = event.touches[0];
     const track = grid.querySelector('.ios-product-track');
     const cards = track.children;
-    const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
     swipe = {
       grid, track, step, touchId: touch.identifier, x: touch.clientX, y: touch.clientY,
       index: Number(grid.dataset.cardIndex), trackX: 0, horizontal: false
@@ -513,7 +542,7 @@ function renderProducts() {
 
     sectionsHTML += `<section class="product-section" data-category="${escapeHTML(category.id)}" aria-labelledby="${titleId}">
       <div class="category-heading">
-        <h2 id="${titleId}">${escapeHTML(category.nome)}</h2>
+        <h2 id="${titleId}">${renderCategoryIcon(category.icone)}${escapeHTML(category.nome)}</h2>
         <span class="results-count">${sectionProducts.length} ${sectionProducts.length === 1 ? 'item' : 'itens'}</span>
       </div>
       ${hasMultipleProducts ? `<p class="carousel-hint" id="${hintId}">Deslize para explorar os produtos</p>` : ''}

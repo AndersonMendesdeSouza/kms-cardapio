@@ -1,0 +1,18 @@
+KM’S — imagens do cardápio
+
+Textura dos títulos: assets/textura-madeira.png
+Ferramenta: gerador de imagens integrado (image_gen).
+Prompt:
+Use case: photorealistic-natural. Asset type: repeating wood texture for narrow section title strips in a black and gold Brazilian rock bar digital menu. Primary request: close-up front-on flat photograph of dark warm amber-brown aged wood with horizontal grain, subtly worn bar-counter finish, fine natural grooves, restrained orange highlights. Uniform even illumination, enough contrast for white text overlaid later in HTML. Wide panoramic 3:1 composition, seamless left and right edges. Wood fills entire canvas. No objects, no beer, no border, no text, no lettering, no logo, no watermark.
+
+Ferramenta: gerador de imagens integrado (image_gen).
+
+Logo: assets/logo-kms.png
+Versão preparada com IA a partir da imagem enviada, com fundo transparente.
+Prompt:
+Use case: background-extraction. Edit target: the most recent user image, the KM'S Rock Beer's Classic Bar logo with two red guitars, blue KM'S lettering, central yellow-haired guitarist and white ribbon. Prepare this EXACT supplied logo as a transparent website asset. Remove only the white exterior background, all exterior margins, and the separate #SuaMelhorEscolha slogan underneath. Preserve the complete central logo including its white ribbon, lettering, colors, shapes, guitar details and proportions. Do not redesign, reinterpret, add, or change any logo lettering. Crop closely with a small clear margin around the complete logo. One centered logo, square canvas, genuine transparent background, no shadows added, no checkerboard.
+
+Banner: assets/banners/kms-cerveja.png
+Prompt:
+Use case: product-mockup. Asset type: wide hero photograph for the KM’S rock beer classic bar digital menu. Photorealistic close up of a large frosted glass beer mug filled with golden lager, creamy white foam and condensation, on a dark wooden bar counter. Mug on the right half. Left half dark blurred black/brown bar interior with warm amber bokeh and clear negative space for live HTML text overlay. A few ice cubes near the mug as in a beer advertisement. Black and gold palette, warm realistic lighting. Landscape panoramic 2.5:1 composition. Premium realistic beverage advertising photography. No text, no lettering, no logos, no watermark, no UI.
+
