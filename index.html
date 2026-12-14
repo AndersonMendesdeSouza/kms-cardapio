@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="inicio.css" />
+  <link rel="stylesheet" href="musica.css" />
+  <script src="musica.js" defer></script>
   <script src="inicio.js" defer></script>
 </head>
 
@@ -36,10 +38,9 @@
         </svg>
         <span id="sound-toggle-label">Ativar som</span>
       </button>
-      <label class="visually-hidden" for="sound-volume">Volume da música</label>
       <div class="entry-volume">
         <span aria-hidden="true">−</span>
-        <input id="sound-volume" type="range" min="0" max="100" step="1" value="30" aria-valuetext="30%" />
+        <input id="sound-volume" type="range" min="0" max="100" step="1" value="30" aria-label="Volume da música" aria-valuetext="30%" />
         <span aria-hidden="true">+</span>
       </div>
       <span id="sound-volume-value" aria-hidden="true">30%</span>
