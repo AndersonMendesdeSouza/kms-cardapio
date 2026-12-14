@@ -24,6 +24,50 @@ body::before {
   pointer-events: none;
 }
 
+.welcome-dialog {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: clamp(24px, 6vw, 36px);
+  overflow-y: auto;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: #19120d;
+  color: var(--cream);
+  text-align: center;
+}
+
+.welcome-dialog::backdrop { background: #000b; }
+
+.welcome-dialog h2 {
+  margin: 0 0 18px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 6vw, 30px);
+  line-height: 1.25;
+}
+
+.welcome-dialog p { margin: 0; font-size: 16px; line-height: 1.6; }
+.welcome-dialog .welcome-dialog-note { margin-top: 16px; color: var(--gold); font-size: 13px; }
+
+.welcome-dialog-confirm {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 12px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--gold);
+  color: #100c08;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.welcome-dialog-confirm:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
 .entry {
   width: min(100%, 520px);
   min-height: 100vh;
